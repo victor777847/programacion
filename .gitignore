@@ -13,4 +13,4 @@ __pycache__/
 .env.*
 *.key
 *.pem
-passwords.txt
+password.txt
