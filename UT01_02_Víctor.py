@@ -6,7 +6,7 @@ import sys
 print("Versión de Python:", platform.python_version())
 print("Intérprete:, sys.executable")
 print("Sistema:", platform.system(), platform.release())
-
+print("Arquitectura:", platform.architecture()[0])
 
 #Consola Integrada
 #C:\Users\VICTOR\PycharmProjects\mi_proyecto\.venv\Scripts\python.exe C:\Users\VICTOR\PycharmProjects\mi_proyecto\UT01_A02.py
