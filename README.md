@@ -1,32 +1,30 @@
 
 # Repositorio de Programación
 
-**Autor:** Tu Nombre y Apellidos
+**Autor:** Víctor Lozano Iglesias
 
-**Ciclo:** Tu ciclo formativo
+**Ciclo:** Grado Medio de Sistemas Microinformáticos y Redes (SMR)
 
 ## Contenido
 
-| Carpeta | Descripción |
-|---|---|
-| ut01/ | Ejercicios de la unidad 1 de Programación. |
-| ut02/ | Ejercicios de la unidad 2 de Programación. |
+Los ejercicios están organizados en la carpeta principal según su unidad:
+
+- **UT01:** Ejercicios de la unidad 1 de Programación.
+- **UT02:** Ejercicios de la unidad 2 de Programación.
 
 ## Ejecución de los ejercicios
 
 Los ejercicios están desarrollados en Python.
 
-Para ejecutar los programas es necesario tener Python instalado.
+Para ejecutarlos es necesario tener Python instalado.
 
 ### Crear el entorno virtual
-
-En Windows:
 
 ```bash
 py -m venv .venv
 ```
 
-Activar el entorno virtual desde PowerShell:
+### Activar el entorno virtual en PowerShell
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -35,7 +33,7 @@ Activar el entorno virtual desde PowerShell:
 ### Ejecutar un ejercicio
 
 ```bash
-python ut01/nombre_ejercicio.py
+python UT01_02_Víctor.py
 ```
 
 El entorno virtual no se incluye en el repositorio.
