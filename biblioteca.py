@@ -1,4 +1,3 @@
-
 """Programa de gestión de préstamos de la biblioteca."""
 
 class CarneError(Exception):
@@ -10,14 +9,43 @@ MAX_LIBROS = 3
 MULTA_DIA = 0.20
 MULTA_MAXIMA = 3.0
 
+
+def pedir_entero(mensaje, minimo, maximo=None):
+    """Pide un número entero hasta que no esté vacío y esté en el rango indicado."""
+    while True:
+        texto = input(mensaje).strip()
+
+        if texto == "":
+            print("El dato es obligatorio")
+            continue
+
+        try:
+            valor = int(texto)
+        except ValueError:
+            print("Debe ser un número entero")
+            continue
+
+        if valor < minimo or (maximo is not None and valor > maximo):
+            if maximo is None:
+                print(f"Debe ser como mínimo {minimo}")
+            else:
+                print(f"Debe estar entre {minimo} y {maximo}")
+            continue
+
+        return valor
+
+
 # Validación del carné
 intentos = 0
 valido = False
 
 while intentos < 3 and not valido:
-    carne = input("Carné de lector: ")
+    carne = input("Carné de lector: ").strip()
 
     try:
+        if carne == "":
+            raise CarneError("El carné es obligatorio")
+
         if not carne.isdigit():
             raise ValueError
 
@@ -68,11 +96,7 @@ if valido:
                 if prestados >= MAX_LIBROS:
                     print(f"Ya tienes {prestados} libros")
                 else:
-                    libros = int(input("Libros: "))
-
-                    while libros < 1 or libros > MAX_LIBROS - prestados:
-                        print(f"Puedes llevarte de 1 a {MAX_LIBROS - prestados}")
-                        libros = int(input("Libros: "))
+                    libros = pedir_entero("Libros: ", 1, MAX_LIBROS - prestados)
 
                     prestados += libros
 
@@ -85,7 +109,7 @@ if valido:
 
             elif opcion == 2:
                 if prestados > 0:
-                    dias = int(input("Días de préstamo: "))
+                    dias = pedir_entero("Días de préstamo: ", 0)
 
                     retraso = dias - DIAS_PRESTAMO
                     multa = 0.0
@@ -96,28 +120,4 @@ if valido:
                         if multa > MULTA_MAXIMA:
                             multa = MULTA_MAXIMA
 
-                    assert 0 <= multa <= MULTA_MAXIMA
-
-                    prestados -= 1
-                    devueltos += 1
-                    total_multas += multa
-
-                    print(f"Multa: {multa:.2f} €")
-
-                    assert 0 <= prestados <= MAX_LIBROS
-
-                else:
-                    print("No tienes libros prestados")
-
-            elif opcion == 3:
-                print(f"Prestados: {prestados} | Devueltos: {devueltos}")
-                print(f"Multas: {total_multas:.2f} €")
-
-            elif opcion == 4:
-                print(f"Hasta pronto. Sin devolver: {prestados}")
-
-            else:
-                print("Opción no válida")
-
-else:
-    print("Carné bloqueado: acude al mostrador")
+                    assert 0 <= multa
