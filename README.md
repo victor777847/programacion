@@ -3,7 +3,7 @@
 
 **Autor:** Víctor Lozano Iglesias
 
-**Ciclo:** Grado Medio de Sistemas Microinformáticos y Redes (SMR)
+**Ciclo:** Grado Superior Desarrllo de Aplicaciones Web
 
 ## Contenido
 
